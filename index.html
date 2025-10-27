@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aesthetic Weather App</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+      font-family: 'Poppins', sans-serif;
+      color: #333;
+    }
+
+    .weather-card {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 40px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      max-width: 350px;
+      width: 90%;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .weather-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    }
+
+    h1 {
+      font-weight: 600;
+      font-size: 1.8rem;
+      color: #2c3e50;
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin: 8px 0;
+      font-size: 1rem;
+      font-weight: 400;
+    }
+
+    #photo {
+      margin-top: 20px;
+    }
+
+    #photo img {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    footer {
+      position: absolute;
+      bottom: 15px;
+      font-size: 0.8rem;
+      color: rgba(0, 0, 0, 0.6);
+    }
+  </style>
+</head>
+<body>
+  <div class="weather-card">
+    <h1 id="weather">Loading weather...</h1>
+    <p id="desp-weather">Please wait while we fetch data 🌤️</p>
+    <p id="temp"></p>
+    <p id="wind"></p>
+    <div id="photo"></div>
+  </div>
+
+  <footer>Designed with ☀️ by You</footer>
+
+  <script>
+    // --- OpenWeatherMap API Link ---
+    const link = "https://api.openweathermap.org/data/2.5/weather?lat=42.6673&lon=21.1643&appid=&units=metric";
+
+    fetch(link)
+      .then(response => response.json())
+      .then(data => {
+        document.getElementById("weather").innerHTML = data.weather[0].main;
+        document.getElementById("desp-weather").innerHTML = data.weather[0].description;
+        document.getElementById("temp").innerHTML = `🌡️ ${data.main.temp}°C`;
+        document.getElementById("wind").innerHTML = `💨 ${data.wind.speed} m/s`;
+        document.getElementById("photo").innerHTML = `
+          <img src="https://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png" alt="Weather Icon"/>
+        `;
+      })
+      .catch(error => {
+        document.getElementById("weather").innerHTML = "Error loading data 😢";
+        document.getElementById("desp-weather").innerHTML = error.message;
+      });
+  </script>
+</body>
+</html>
